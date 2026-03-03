@@ -1,0 +1,10 @@
+.title {
+    position: relative;
+    left: 425px;
+}
+
+.line_he {
+    background-color: gainsboro;
+    position: relative;
+    top: -9000px;
+}

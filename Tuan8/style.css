@@ -1,0 +1,15 @@
+.mau_hang {
+    background-color: black !important;
+    color: white;
+}
+
+container
+ └── row
+     ├── col-4 (:left)
+     └── col-8 (:right)
+
+.box1 {
+    height: 150px;
+    width: 220px;
+    Ba
+}
