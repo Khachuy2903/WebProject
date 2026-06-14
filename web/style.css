@@ -1,0 +1,66 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Màu xám rất nhạt, dịu mắt */
+    color: #333;
+}
+
+/* 2. Trang trí ô nhập liệu (Editor) */
+#editor {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid transparent; /* Giấu viền mặc định */
+    transition: all 0.3s ease; /* Tạo hiệu ứng mượt mà */
+    outline: none;
+    resize: none; /* Không cho người dùng kéo dãn ô nhập liệu làm vỡ giao diện */
+}
+
+/* Hiệu ứng khi người dùng click vào ô nhập liệu */
+#editor:focus {
+    background-color: #fff;
+    border-left: 5px solid #0d6efd; /* Tạo một vạch xanh bên trái nhìn rất chuyên nghiệp */
+}
+
+/* 3. Trang trí vùng hiển thị kết quả */
+#resultArea {
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* Tạo một hiệu ứng hiện dần cho các thẻ phản biện (Animation) */
+.insight-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #dc3545; /* Màu đỏ của sự phản biện */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    animation: slideIn 0.4s ease-out;
+}
+
+/* Định nghĩa hiệu ứng trượt từ dưới lên */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 4. Nâng cấp nút bấm */
+#analyzeBtn {
+    border-radius: 50px; /* Nút bấm bo tròn nhìn hiện đại hơn */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+}
+
+#analyzeBtn:hover {
+    transform: scale(1.05); /* Phóng to nhẹ khi di chuột vào */
+}
