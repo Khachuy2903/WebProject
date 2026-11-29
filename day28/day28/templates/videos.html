@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Video</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+        .video-card {
+            background: #fff;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .badge-hot {
+            background: #ff4757;
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>📺 Danh Sách Video</h2>
+
+    {% for video in videos %}
+    <div class="video-card">
+        <div>
+            <h3>
+                <a href="/videos/{{ video.id }}" style="text-decoration: none; color: #222;">
+                    {{ video.title }}
+                </a>
+                
+                <!-- YÊU CẦU 2: Badge Hot nếu views > 10 -->
+                {% if video.views > 10 %}
+                    <span class="badge-hot">🔥 Hot</span>
+                {% endif %}
+            </h3>
+            <p style="color: #666; margin: 5px 0;">Kênh: <b>{{ video.channel }}</b> | 👁️ {{ video.views }} lượt xem</p>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>

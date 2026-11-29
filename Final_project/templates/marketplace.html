@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-success">🛍️ Chợ Giao Lưu & Hỏi Đáp Sinh Vật</h2>
+        <p class="text-muted">Trao đổi kinh nghiệm, mua bán cây giống, phụ kiện và tìm kiếm shop uy tín.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">+ Đăng bài mới</button>
+    </div>
+</div>
+
+<!-- DANH SÁCH BÀI ĐĂNG -->
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        {% if posts %}
+            {% for post in posts %}
+            <div class="card mb-3 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0 text-dark">
+                            👤 {{ post.username }} 
+                            {% if post.role == 'Merchant' %}
+                                <span class="badge bg-warning text-dark ms-1">⭐ Shop Uy Tín</span>
+                            {% else %}
+                                <span class="badge bg-secondary ms-1">Thành viên</span>
+                            {% endif %}
+                        </h6>
+                        <small class="text-muted">{{ post.created_at }}</small>
+                    </div>
+                    
+                    <h4 class="card-title text-success">{{ post.title }}</h4>
+                    <span class="badge bg-info text-dark mb-2">{{ post.post_type }}</span>
+                    <p class="card-text">{{ post.content }}</p>
+
+                    {% if post.price > 0 %}
+                        <p class="text-danger fw-bold fs-5">Giá: {{ "{:,.0f}".format(post.price) }} đ</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-5">
+                <p class="text-muted">Chưa có bài đăng nào trên chợ. Hãy là người đầu tiên đăng bài nhé!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- MODAL FORM ĐĂNG BÀI MỚI -->
+<div class="modal fade" id="postModal" tabindex="-1" aria-labelledby="postModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="{{ url_for('marketplace') }}" method="POST">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold" id="postModalLabel">✍️ Tạo Bài Đăng Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tiêu đề bài viết</label>
+                        <input type="text" name="title" class="form-control" placeholder="VD: Thanh lý cây cảnh, Hỏi kinh nghiệm..." required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Loại bài đăng</label>
+                        <select name="post_type" class="form-select" required>
+                            <option value="Sell">Bán hàng (Sell)</option>
+                            <option value="Trade">Trao đổi (Trade)</option>
+                            <option value="QA">Hỏi đáp / Thảo luận (QA)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Giá tiền (VNĐ) - Nếu có</label>
+                        <input type="number" name="price" class="form-control" placeholder="VD: 150000 (Để trống nếu chỉ hỏi đáp)">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nội dung chi tiết</label>
+                        <textarea name="content" class="form-control" rows="4" placeholder="Mô tả chi tiết tình trạng sinh vật, yêu cầu chăm sóc..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success">Đăng bài ngay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-success">🌱 Sổ tay Chăm sóc Cá nhân (My Garden)</h2>
+        <p class="text-muted">Quản lý danh sách sinh vật bạn đang nuôi và lịch trình chăm sóc định kỳ.</p>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% if pets %}
+        {% for pet in pets %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="{{ pet.image_url if pet.image_url else 'https://via.placeholder.com/300x200?text=Pet+Image' }}" class="card-img-top" alt="{{ pet.species_name }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">{{ pet.nickname if pet.nickname else pet.species_name }}</h5>
+                    <p class="text-muted small fst-italic">Loài: {{ pet.species_name }}</p>
+                    <p class="card-text"><strong>Ghi chú:</strong> {{ pet.notes if pet.notes else 'Chưa có ghi chú riêng.' }}</p>
+                    
+                    <ul class="list-unstyled small text-secondary bg-light p-2 rounded">
+                        <li>💧 <strong>Chu kỳ chăm sóc:</strong> {{ pet.water_cycle_days }} ngày/lần</li>
+                        <li>📅 <strong>Chăm sóc gần nhất:</strong> {{ pet.last_cared_at if pet.last_cared_at else 'Chưa cập nhật' }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                    <button class="btn btn-outline-success btn-sm w-100">Đã chăm sóc hôm nay ✅</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Sổ tay của bạn đang trống. Hãy thêm sinh vật vào danh sách nuôi nhé!</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body { background-color: #f4f9f4; }
+    .biodex-card {
+        background-color: #ffffff;
+        border: 1px solid #d0e1d4;
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .biodex-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.15);
+    }
+    .btn-vine-search {
+        background: linear-gradient(135deg, #66bb6a, #43a047);
+        color: white;
+        border: 2px dashed #a3e4d7;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+    }
+    .btn-vine-search:hover {
+        transform: translateY(-3px);
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+        color: #fff;
+    }
+    .btn-vine-search::after { content: " 🌿"; }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-success mb-4 fw-bold">🌿 Thư viện Tra cứu Sinh vật (BioDex)</h2>
+    
+    <!-- Thanh tìm kiếm và bộ lọc phân loại -->
+    <form method="GET" action="{{ url_for('index') }}" class="row g-3 mb-4 p-4 rounded shadow-sm bg-white border-start border-success border-4">
+        <div class="col-md-6">
+            <input type="text" name="search" class="form-control border-success-subtle py-2" placeholder="Nhập tên loài hoặc tên khoa học cần tìm..." value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-4">
+            <select name="category" class="form-select border-success-subtle py-2">
+                <option value="">-- Tất cả phân loại --</option>
+                <option value="Cá cảnh" {% if request.args.get('category') == 'Cá cảnh' %}selected{% endif %}>Cá cảnh</option>
+                <option value="Cây nội thất" {% if request.args.get('category') == 'Cây nội thất' %}selected{% endif %}>Cây nội thất</option>
+                <option value="Cây mọng nước" {% if request.args.get('category') == 'Cây mọng nước' %}selected{% endif %}>Cây mọng nước</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-vine-search w-100 py-2">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <form method="GET" action="{{ url_for('index') }}"></form>
+
+    <!-- Khu vực hiển thị kết quả tìm được từ Database -->
+    <div class="row">
+        {% if species_list %}
+            {% for item in species_list %}
+                <div class="col-md-4 mb-3">
+                    <div class="card biodex-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-success fw-bold">{{ item['name'] }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted fst-italic">{{ item['scientific_name'] }}</h6>
+                            <hr class="text-success opacity-25">
+                            <p class="card-text text-secondary mb-1">
+                                <strong>Phân loại:</strong> {{ item['category'] }}<br>
+                                <strong>Độ khó nuôi:</strong> {{ item['difficulty'] }}<br>
+                                <strong>Độ độc:</strong> {{ item['toxicity'] }}<br>
+                                <strong>Chu kỳ tưới/nước:</strong> {{ item['water_cycle_days'] }} ngày
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-success bg-white border-success text-success shadow-sm" role="alert">
+                    🌱 Không tìm thấy loài sinh vật nào phù hợp với yêu cầu của em! Hãy thử từ khóa khác nhé.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

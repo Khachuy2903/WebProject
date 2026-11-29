@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-plus-circle"></i>
+            Thêm Pet mới
+        </h2>
+        <p class="text-muted">
+            Thêm sinh vật vào sổ tay chăm sóc của bạn.
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Tên loài
+                    </label>
+                    <select name="species_id"
+                            class="form-select"
+                            required>
+                        <option value="">-- Chọn loài từ thư viện --</option>
+                        {% for species in species_list %}
+                        <option value="{{ species.id }}">
+                            {{ species.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Tên gọi riêng
+                    </label>
+                    <input type="text"
+                           name="nickname"
+                           class="form-control"
+                           placeholder="Ví dụ: Đàn cá Neon">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Số lượng
+                        </label>
+                        <input type="number"
+                               name="quantity"
+                               class="form-control"
+                               min="1"
+                               value="1"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Độ tuổi
+                        </label>
+                        <input type="text"
+                               name="age"
+                               class="form-control"
+                               placeholder="Ví dụ: 3 tháng">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Giới tính
+                        </label>
+                        <select name="gender" class="form-select">
+                            <option value="">Chưa xác định</option>
+                            <option value="Đực">Đực</option>
+                            <option value="Cái">Cái</option>
+                            <option value="Hỗn hợp">Hỗn hợp</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Tình trạng sức khỏe
+                        </label>
+                        <select name="health_status" class="form-select">
+                            <option value="">Chưa xác định</option>
+                            <option value="Bình thường">Bình thường</option>
+                            <option value="Yếu">Yếu</option>
+                            <option value="Đang bệnh">Đang bệnh</option>
+                            <option value="Cần theo dõi">Cần theo dõi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <a href="{{ url_for('my_garden') }}"
+                       class="btn btn-outline-secondary">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-plus-lg"></i>
+                        Thêm vào sổ tay
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

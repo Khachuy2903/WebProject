@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioDex - Sổ Tay & Sàn Sinh Vật Cảnh</title>
+    <!-- Nhúng Bootstrap 5 CSS qua CDN để làm đẹp web nhanh chóng -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+<style>
+
+
+/* Floating Add Pet Button */
+.floating-add-pet-btn {
+    position: fixed;
+    left: 24px;
+    bottom: 94px;
+    z-index: 1050;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 46px;
+    padding: 0 17px;
+
+    background: #2878D0;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+
+    box-shadow: 0 4px 12px rgba(40, 120, 208, 0.25);
+    transition: all 0.25s ease;
+}
+
+.floating-add-pet-btn:hover {
+    background: #1765B5;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(40, 120, 208, 0.35);
+}
+
+.floating-add-pet-btn .plus-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.floating-add-pet-btn .add-text {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Floating Add Button */
+.floating-add-btn {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 60px;
+    height: 60px;
+    padding: 0 20px;
+    background: linear-gradient(135deg, #66bb6a, #198754);
+    color: white;
+    text-decoration: none;
+    border: 2px solid #a5d6a7;
+    border-radius: 50px;
+    box-shadow: 0 5px 18px rgba(25, 135, 84, 0.3);
+    transition: all 0.3s ease;
+}
+
+.floating-add-btn:hover {
+    background: linear-gradient(135deg, #43a047, #146c43);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(25, 135, 84, 0.4);
+}
+
+.plus-icon {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.add-text {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .floating-add-btn {
+        left: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .plus-icon {
+        font-size: 30px;
+    }
+
+    .add-text {
+        display: none;
+    }
+}
+</style>
+
+</head>
+<body class="bg-light">
+
+    <!-- THANH MENU ĐIỀU HƯỚNG (NAVBAR) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">🌿 BioDex</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Thư viện Tra cứu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('my_garden') }}">Sổ tay Chăm sóc</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('marketplace') }}">Chợ Giao lưu</a>
+                    </li> -->
+        <!-- Dán đoạn code Thêm Sinh Vật vào đây để menu gọn gàng, chuẩn Bootstrap -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH (Sẽ thay đổi tùy theo từng trang) -->
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 text-muted border-top mt-5">
+        <p> 2026 BioDex - Dự án Cuộc sống & Sinh học. Thiết kế bởi Học sinh lớp 10.</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- Nút thêm Pet vào sổ tay -->
+<a href="{{ url_for('add_pet') }}"
+   class="floating-add-pet-btn"
+   aria-label="Thêm Pet"
+   title="Thêm Pet">
+
+    <span class="plus-icon">+</span>
+    <span class="add-text">Thêm Pet</span>
+
+</a>
+
+
+<!-- Nút thêm sinh vật nổi -->
+<a href="{{ url_for('add_species') }}"
+   class="floating-add-btn"
+   aria-label="Thêm sinh vật mới"
+   title="Thêm sinh vật mới">
+
+    <span class="plus-icon">+</span>
+    <span class="add-text">Thêm sinh vật</span>
+
+</a>
+
+</body>
+</html>

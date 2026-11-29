@@ -1,51 +1,82 @@
-// 1. "Tóm" lấy các phần tử cần thiết từ HTML thông qua ID
 const analyzeBtn = document.getElementById('analyzeBtn');
 const editor = document.getElementById('editor');
 const resultArea = document.getElementById('resultArea');
 
-// 2. Lắng nghe sự kiện: Khi người dùng Click vào nút "Chạy phản biện"
 analyzeBtn.addEventListener('click', function() {
-    
-    // Lấy nội dung người dùng đã gõ
     const text = editor.value.trim();
 
-    // Kiểm tra xem người dùng có bỏ trống không
     if (text === "") {
-        alert("Bạn ơi, hãy nhập gì đó để mình còn phản biện chứ!");
+        alert("Bạn ơi, hãy nhập bài luận mẫu vào để test nhé!");
         return;
     }
 
-    // 3. Hiệu ứng chờ đợi (Loading) để tăng tính chuyên nghiệp
     resultArea.innerHTML = `
         <div class="text-center mt-5">
             <div class="spinner-border text-primary" role="status"></div>
-            <p class="mt-2 text-muted">Đang phân tích logic bài viết...</p>
+            <p class="mt-2 text-muted">Hệ thống đang quét lỗi lập luận...</p>
         </div>
     `;
 
-    // 4. Giả lập quá trình AI xử lý (đợi 1.5 giây)
     setTimeout(function() {
-        // Đây là nơi chúng ta tạo ra các "thẻ kết quả" giả lập
-        // Sau này bạn sẽ thay phần này bằng dữ liệu thật từ OpenAI/Gemini API
-        const responseHTML = `
-            <div class="insight-card">
-                <h6 class="fw-bold text-danger">⚠️ Lỗ hổng Logic: Khẳng định một chiều</h6>
-                <p>Bạn đang nói về lợi ích nhưng chưa đề cập đến chi phí vận hành. Điều này khiến lập luận dễ bị bác bỏ.</p>
-            </div>
+        let responseHTML = "";
 
-            <div class="insight-card" style="border-left-color: #0dcaf0;">
-                <h6 class="fw-bold text-info">💡 Góc nhìn Phản biện (Devil's Advocate)</h6>
-                <p>Nếu tôi là một chủ doanh nghiệp, tôi sẽ phản đối ý kiến này vì nó làm tăng thuế thu nhập lên 5%.</p>
-            </div>
+        if (text.includes("điện thoại") || text.includes("giờ học")) {
+            responseHTML = `
+                <div class="insight-card">
+                    <h6 class="fw-bold text-danger">⚠️ Lỗi: Ngụy biện Bù nhìn (Straw Man)</h6>
+                    <p>Bạn đang quy chụp những người cấm điện thoại là "muốn biến trường học thành nhà tù". Điều này làm giảm tính khách quan của bài viết.</p>
+                </div>
+                <div class="insight-card" style="border-left-color: #0dcaf0;">
+                    <h6 class="fw-bold text-info">💡 Góc nhìn Phụ huynh (Stakeholder)</h6>
+                    <p>Phụ huynh lo lắng con mình sẽ bị mất tập trung, sa đà vào mạng xã hội thay vì nghe giảng.</p>
+                </div>
+                <div class="insight-card" style="border-left-color: #ffc107;">
+                    <h6 class="fw-bold text-warning">🛡️ Giải pháp vá logic</h6>
+                    <p>Hãy bổ sung thêm giải pháp quản lý: "Nhà trường có thể cho phép dùng nhưng chỉ trong 10 phút cuối tiết để tra cứu dưới sự giám sát của giáo viên."</p>
+                </div>
+            `;
+        } 
+        else if (text.includes("đồng phục") || text.includes("quần áo")) {
+            responseHTML = `
+                <div class="insight-card">
+                    <h6 class="fw-bold text-danger">⚠️ Lỗi: Ngụy biện Trắng - Đen</h6>
+                    <p>Bài viết ép người đọc chọn giữa "mất cá tính" hoặc "mặc đồng phục". Thực tế, học sinh vẫn có thể thể hiện cá tính qua giày dép, ba lô hoặc các ngày hội tự do.</p>
+                </div>
+                <div class="insight-card" style="border-left-color: #0dcaf0;">
+                    <h6 class="fw-bold text-info">💡 Góc nhìn Nhà trường (Stakeholder)</h6>
+                    <p>Đồng phục giúp tạo môi trường bình đẳng, xóa bỏ ranh giới giàu nghèo và dễ dàng quản lý học sinh khi ra vào trường.</p>
+                </div>
+            `;
+        } 
+        else if (text.includes("mạng xã hội") || text.includes("facebook") || text.includes("tiktok")) {
+            responseHTML = `
+                <div class="insight-card">
+                    <h6 class="fw-bold text-danger">⚠️ Lỗi: Khẳng định một chiều (Thiếu bằng chứng)</h6>
+                    <p>Bạn nói mạng xã hội hoàn toàn có hại nhưng chưa đưa ra số liệu chứng minh tỷ lệ học sinh bị trầm cảm hoặc sa sút học tập cụ thể.</p>
+                </div>
+                <div class="insight-card" style="border-left-color: #0dcaf0;">
+                    <h6 class="fw-bold text-info">💡 Góc nhìn Chuyên gia tâm lý</h6>
+                    <p>Mạng xã hội nếu dùng đúng cách là không gian kết nối bạn bè, học nhóm và giải tỏa áp lực học tập rất tốt.</p>
+                </div>
+            `;
+        } 
+        else {
+            responseHTML = `
+                <div class="insight-card" style="border-left-color: #6c757d;">
+                    <h6 class="fw-bold text-secondary">🔍 Chế độ Dummy Test</h6>
+                    <p>Hệ thống nhận diện bạn vừa nhập một chủ đề mới (${text.length} ký tự).</p>
+                    <hr>
+                    <p class="small text-muted mb-0">💡 <strong>Mẹo test:</strong> Bạn hãy nhập các từ khóa sau để xem kết quả demo thay đổi liên tục nhé:</p>
+                    <ul class="small text-muted mb-0">
+                        <li>Nhập từ: <code>điện thoại</code> hoặc <code>giờ học</code></li>
+                        <li>Nhập từ: <code>đồng phục</code> hoặc <code>quần áo</code></li>
+                        <li>Nhập từ: <code>mạng xã hội</code> hoặc <code>facebook</code></li>
+                    </ul>
+                </div>
+            `;
+        }
 
-            <div class="insight-card" style="border-left-color: #ffc107;">
-                <h6 class="fw-bold text-warning">🛡️ Lời khuyên nâng cấp</h6>
-                <p>Hãy thêm một đoạn: "Mặc dù chi phí ban đầu cao, nhưng lợi ích dài hạn về môi trường sẽ bù đắp lại..."</p>
-            </div>
-        `;
-
-        // 5. Đưa kết quả vào giao diện
         resultArea.innerHTML = responseHTML;
 
-    }, 1500);
+    }, 1000);
 });

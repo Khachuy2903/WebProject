@@ -3,160 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tran Khac Huy</title>
+    <title>Giao diện YouTube của Huy</title>
+    <!-- Thư viện hỗ trợ làm layout đẹp (Bootstrap) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Thư viện icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #0f0f0f; color: #ffffff; }
+        .sidebar-link { display: flex; align-items: center; padding: 10px 15px; color: #ffffff; text-decoration: none; border-radius: 10px; }
+        .sidebar-link:hover { background-color: rgba(255, 255, 255, 0.15); }
+        .sidebar-link i { width: 30px; font-size: 18px; }
+        .sticky-sidebar { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-dark bg-dark px-3">
-        <span class="navbar-brand"><i class="fa-brands fa-youtube" style="margin-right: 10px; color: red; width:20px;"></i>Youtube</span>
 
-        <input class="form-control w-50" type="text" placeholder="Search">
-
-        <span class="text-white"><i class="fa-regular fa-circle-user"></i></span>
+    <!-- THANH MENU Ở TRÊN (NAVBAR) -->
+    <nav class="navbar navbar-dark sticky-top px-3 justify-content-between align-items-center" style="background-color: #212121;">
+        <span class="navbar-brand d-flex align-items-center fw-bold m-0">
+            <i class="fa-brands fa-youtube me-2" style="color: #ff0000; font-size: 24px;"></i>YouTube
+        </span>
+        <input class="form-control w-50 bg-transparent text-white border-secondary" type="text" placeholder="Search" style="border-radius: 40px;">
+        <span class="text-white fs-4"><i class="fa-regular fa-circle-user"></i></span>
     </nav>
 
-    <div class="d-flex">
-        <div class="bg-dark text-white p-3" style="width: 200px; height: 100vh;">
-            <p>Main</p>
-            <p>Trending</p>
-            <p>Library</p>
-            <p>History</p>
-            <p>Watch later</p>
-        </div>
+    <!-- THÂN TRANG -->
+    <div class="container-fluid p-0">
+        <div class="d-flex">
+            
+            <!-- MENU BÊN TRÁI -->
+            <div class="sticky-sidebar p-2 d-none d-md-block" style="width: 240px; background-color: #0f0f0f;">
+                <a href="#" class="sidebar-link active bg-secondary bg-opacity-25"><i class="fa-solid fa-house"></i> Trang chủ</a>
+                <a href="#" class="sidebar-link"><i class="fa-solid fa-bolt"></i> Shorts</a>
+                <a href="#" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Kênh đăng ký</a>
+                <hr class="text-secondary my-2">
+                <a href="#" class="sidebar-link"><i class="fa-solid fa-box-archive"></i> Thư viện</a>
+                <a href="#" class="sidebar-link"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử</a>
+            </div>
 
-        <div class="p-3" style="flex: 1;">
-            <div class="container-fluid">
-                <div class="row">
+            <!-- VÙNG CHỨA CÁC VIDEO -->
+            <div class="p-4 flex-grow-1">
+                <div class="row g-4">
 
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
                                     10:27
                                 </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="images (21).jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    15:58
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The best robot film ever</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="afkmobi_Fate_Grand_Order_anh_7.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    7:38
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">Another FGO vid...</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
                             </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="card bg-dark text-white border-0">
-                            <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100 rounded">
-
-                             <span style="position: absolute; bottom: 8px; right: 8px; background: black; padding: 2px 5px; font-size: 12px; border-radius: 5px;">
-                                    10:27
-                                </span>
-
-                            <p class="mt-2" style="padding-left: 10px;">The Battle Cats for Begineer</p>
-                            <small class="text-secondary" style="padding-left: 10px; padding-bottom: 20px; color: white;">500k views * 2 months ago</small>
-
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        The Battle Cats for Beginners
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">BattleCats Channel</p>
+                                    <p class="text-white-50 m-0 small">500k lượt xem • 2 tháng trước</p>
+                                </div>
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="afkmobi_Fate_Grand_Order_anh_7.jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    15:01
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        Another FGO vid...
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">FGO</p>
+                                    <p class="text-white-50 m-0 small">643k lượt xem • 3 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="event_revival_arcade_pickup.png" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    5:32
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        Rolling for Draco until I boring
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">Gamer1730</p>
+                                    <p class="text-white-50 m-0 small">1m lượt xem • 3 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="images (21).jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    10:27
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        The best robot film ever made
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">Actually watch</p>
+                                    <p class="text-white-50 m-0 small">100k lượt xem • 1 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="images.jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    20:58
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        Fate Go guide for beginners
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">Useful gaming tips</p>
+                                    <p class="text-white-50 m-0 small">158k lượt xem • 5 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="images (25).jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    30:32
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        Anime Vanguard inf solo
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">ATD player</p>
+                                    <p class="text-white-50 m-0 small">500k lượt xem • 6 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="xep-hang-battle-cats-thumbnail.jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    10:27
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        The Battle Cats for Beginners
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">BattleCats Channel</p>
+                                    <p class="text-white-50 m-0 small">500k lượt xem • 2 tháng trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                        <div class="card bg-transparent border-0 text-white">
+                            <!-- 1. Hình ảnh thu nhỏ (Thumbnail) -->
+                            <div class="position-relative overflow-hidden rounded-3">
+                                <img src="images (26).jpg" class="w-100" style="aspect-ratio: 16/9; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-black text-white px-2 py-1 m-2 rounded small fw-bold" style="font-size: 11px;">
+                                    10:00
+                                </span>
+                            </div>
+                            <!-- Thông tin chữ ở dưới hình -->
+                            <div class="card-body p-0 mt-2 d-flex">
+                                <!-- Hình tròn avatar nhỏ bên cạnh tiêu đề -->
+                                <div class="me-2 mt-1">
+                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 12px;">BC</div>
+                                </div>
+                                <!-- Tiêu đề và số view -->
+                                <div>
+                                    <h6 class="card-title m-0 p-0" style="font-size: 15px; font-weight: 500;">
+                                        Review FGO NA 9th anniversary banner + Space Ereshkigal
+                                    </h6>
+                                    <p class="text-white-50 m-0 small mt-1">FGO player</p>
+                                    <p class="text-white-50 m-0 small">60k lượt xem • 1ngày trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Bạn muốn thêm video thứ 2, thứ 3... thì cứ paste đoạn khung xương vào ngay dưới đây nhé -->
+
+
                 </div>
             </div>
+
         </div>
     </div>
+
 </body>
 </html>

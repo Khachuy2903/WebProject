@@ -1,0 +1,194 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f4f9f4;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        border: 1px solid #d0e1d4;
+        border-left: 5px solid #43a047;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+    }
+
+    .form-container .form-control,
+    .form-container .form-select {
+        border-color: #c8dfce;
+        padding: 10px;
+    }
+
+    .form-container .form-control:focus,
+    .form-container .form-select:focus {
+        border-color: #43a047;
+        box-shadow: 0 0 0 0.2rem rgba(67, 160, 71, 0.15);
+    }
+
+    .btn-vine-success {
+        background: linear-gradient(135deg, #66bb6a, #43a047);
+        color: white;
+        border: 2px dashed #a3e4d7;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-vine-success:hover {
+        background: linear-gradient(135deg, #4caf50, #2e7d32);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    .section-title {
+        color: #2e7d32;
+        font-weight: 700;
+        border-bottom: 1px solid #d0e1d4;
+        padding-bottom: 8px;
+        margin-bottom: 18px;
+    }
+</style>
+
+<div class="container mt-4 mb-5" style="max-width: 800px;">
+
+    <div class="form-container p-4 p-md-5">
+
+        <h2 class="text-success mb-2 fw-bold text-center">
+            🌿 Thêm Sinh Vật Mới vào BioDex
+        </h2>
+
+        <p class="text-secondary text-center mb-4">
+            Hãy đóng góp thông tin về một loài sinh vật mới!
+        </p>
+
+        <form method="POST" action="{{ url_for('add_species') }}">
+
+            <!-- THÔNG TIN CƠ BẢN -->
+            <h5 class="section-title">🌱 Thông tin cơ bản</h5>
+
+            <div class="mb-3">
+                <label class="form-label text-success fw-semibold">
+                    Tên sinh vật *
+                </label>
+                <input type="text"
+                       name="name"
+                       class="form-control"
+                       required
+                       placeholder="Ví dụ: Cây Trầu Bà">
+            </div>
+
+            <div class="mb-3">
+            <label class="form-label">Tên khoa học:</label>
+            <input type="text" name="scientific_name"
+                class="form-control"
+                placeholder="Ví dụ: Epipremnum aureum">
+            </div>
+
+            <!-- PHÂN LOẠI -->
+            <h5 class="section-title mt-4">🗂️ Phân loại sinh vật</h5>
+
+            <div class="mb-3">
+                <label class="form-label text-success fw-semibold">
+                    Danh mục *
+                </label>
+
+                <select name="category" class="form-select" required>
+                    <option value="">-- Chọn danh mục --</option>
+                    <option value="Thú cảnh">🐾 Thú cảnh</option>
+                    <option value="Thú cảnh thủy sinh">🐠 Thú cảnh thủy sinh</option>
+                    <option value="Thực vật">🌱 Thực vật</option>
+                    <option value="Thực vật thủy sinh">🪴 Thực vật thủy sinh</option>
+                </select>
+            </div>
+
+            <!-- ĐẶC TÍNH -->
+            <h5 class="section-title mt-4">🔬 Đặc tính sinh học</h5>
+
+            <div class="mb-3">
+                <label class="form-label text-success fw-semibold">
+                    Độ khó chăm sóc *
+                </label>
+
+                <select name="difficulty" class="form-select" required>
+                    <option value="">-- Chọn độ khó --</option>
+                    <option value="Dễ">Dễ</option>
+                    <option value="Trung bình">Trung bình</option>
+                    <option value="Khó">Khó</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-success fw-semibold">
+                    Mức độ độc tính *
+                </label>
+
+                <select name="toxicity" class="form-select" required>
+                    <option value="">-- Chọn mức độ độc tính --</option>
+                    <option value="Có độc tính">☠️ Có độc tính</option>
+                    <option value="Vô hại">✅ Vô hại</option>
+                    <option value="Chưa xác định">❔ Chưa xác định</option>
+                </select>
+
+                <small class="text-muted">
+                    Nếu chưa có thông tin đáng tin cậy, hãy chọn Chưa xác định.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-success fw-semibold">
+                    Đặc tính hành vi
+                </label>
+
+                <select name="temperament" class="form-select">
+                    <option value="">-- Chưa xác định / Không áp dụng --</option>
+                    <option value="Hung hăng">⚡ Hung hăng</option>
+                    <option value="Hiền lành">🌿 Hiền lành</option>
+                </select>
+            </div>
+
+            <!-- CHĂM SÓC -->
+            <h5 class="section-title mt-4">💧 Thông tin chăm sóc</h5>
+
+            <div class="mb-4">
+                <label class="form-label text-success fw-semibold">
+                    Chu kỳ chăm sóc (ngày) *
+                </label>
+
+                <input type="number"
+                       name="water_cycle_days"
+                       class="form-control"
+                       min="1"
+                       required
+                       placeholder="Ví dụ: 7">
+
+                <small class="text-muted">
+                    Khoảng thời gian tham khảo giữa các lần chăm sóc.
+                </small>
+            </div>
+
+            <hr class="text-success opacity-25">
+
+            <!-- BUTTONS -->
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                <a href="{{ url_for('index') }}"
+                   class="btn btn-outline-secondary rounded-pill px-4">
+                    ← Quay lại
+                </a>
+
+                <button type="submit"
+                        class="btn btn-vine-success px-4 py-2">
+                    Xác nhận Thêm Sinh Vật 🌿
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
